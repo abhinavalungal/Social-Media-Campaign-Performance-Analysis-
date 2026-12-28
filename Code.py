@@ -3,15 +3,9 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-import os
-
-# Checking available files in Kaggle input
-for dirname, _, filenames in os.walk('/kaggle/input'):
-    for filename in filenames:
-        print(os.path.join(dirname, filename))
 
 # Loading Dataset
-df = pd.read_csv("/kaggle/input/clicks-conversion-tracking/KAG_conversion_data.csv")
+df = pd.read_csv("KAG_conversion_data.csv")
 df.head()
 
 # Checking Dataset Information
@@ -31,7 +25,7 @@ g = sns.heatmap(df[["Impressions","Clicks","Spent","Total_Conversion","Approved_
 df["xyz_campaign_id"].unique()
 
 # Replacing Campaign IDs with Names
-df["xyz_campaign_id"].replace({916:"campaign_a",936:"campaign_b",1178:"campaign_c"}, inplace=True)
+df["xyz_campaign_id"] = df["xyz_campaign_id"].replace({916:"campaign_a",936:"campaign_b",1178:"campaign_c"})
 df.head()
 
 # Countplot of Campaigns
@@ -50,8 +44,7 @@ plt.show()
 
 # Barplot: Campaign vs Approved Conversion by Age
 sns.set(style="whitegrid")
-tips = sns.load_dataset("tips")
-sns.barplot(x=df["xyz_campaign_id"], y=df["Approved_Conversion"], hue=df["age"], data=tips)
+sns.barplot(x=df["xyz_campaign_id"], y=df["Approved_Conversion"], hue=df["age"])
 
 # Countplot: Gender Distribution
 sns.countplot(x='gender', data=df)
@@ -59,8 +52,7 @@ plt.show()
 
 # Barplot: Campaign vs Approved Conversion by Gender
 sns.set(style="whitegrid")
-tips = sns.load_dataset("tips")
-sns.barplot(x=df["xyz_campaign_id"], y=df["Approved_Conversion"], hue=df["gender"], data=tips)
+sns.barplot(x=df["xyz_campaign_id"], y=df["Approved_Conversion"], hue=df["gender"])
 
 # Countplot: Interest Distribution
 fig_dims = (15,6)
@@ -161,7 +153,7 @@ plt.ylabel("Approved_Conversion")
 plt.show()
 
 # Replacing Campaign Names with Original IDs for Modelling
-df["xyz_campaign_id"].replace({"campaign_a":916 ,"campaign_b":936 ,"campaign_c":1178}, inplace=True)
+df["xyz_campaign_id"] = df["xyz_campaign_id"].replace({"campaign_a":916 ,"campaign_b":936 ,"campaign_c":1178})
 
 # Encoding Categorical Variables
 from sklearn.preprocessing import LabelEncoder
