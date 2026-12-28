@@ -3,15 +3,9 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-import os
-
-# Checking available files in Kaggle input
-for dirname, _, filenames in os.walk('/kaggle/input'):
-    for filename in filenames:
-        print(os.path.join(dirname, filename))
 
 # Loading Dataset
-df = pd.read_csv("/kaggle/input/clicks-conversion-tracking/KAG_conversion_data.csv")
+df = pd.read_csv("KAG_conversion_data.csv")
 df.head()
 
 # Checking Dataset Information
